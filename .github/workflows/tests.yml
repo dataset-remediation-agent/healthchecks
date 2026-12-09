@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    container: python:3.10
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        shell: bash
+        run: |
+          apt-get update && apt-get install -y libcurl4-openssl-dev libssl-dev libpq-dev gcc && python -m pip install --upgrade pip && pip install -r requirements.txt && pip install apprise braintree
+      - name: Run unit tests
+        shell: bash
+        run: |
+          SECRET_KEY=dummy-key python manage.py test
