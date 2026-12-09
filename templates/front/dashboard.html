@@ -239,7 +239,11 @@
             var pairs = window.location.hash.substr(1).split("&");
             for (var i=0, pair; pair=pairs[i]; i++) {
                 if (pair.indexOf("theme=") != -1) {
-                    document.body.setAttribute("class", pair.replace("=", "-"));
+                    var themeParts = pair.split("=");
+                    var themeValue = themeParts[1];
+                    if (themeValue === "dark" || themeValue === "light") {
+                        document.body.setAttribute("class", "theme-" + themeValue);
+                    }
                     continue;
                 }
 
